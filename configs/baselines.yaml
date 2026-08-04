@@ -1,0 +1,28 @@
+detector:
+  weights: yolo11n.pt
+  confidence: 0.25
+  iou: 0.7
+  image_size: 960
+  classes: []
+
+trackers:
+  bytetrack:
+    track_thresh: 0.25
+    track_buffer: 30
+    match_thresh: 0.8
+  botsort:
+    track_high_thresh: 0.25
+    track_buffer: 30
+  deepsort:
+    max_age: 30
+    n_init: 3
+    max_cosine_distance: 0.2
+  ocsort:
+    det_thresh: 0.25
+    max_age: 30
+  strongsort:
+    max_age: 30
+    max_obs: 50
+  deepocsort:
+    max_age: 30
+    max_obs: 50

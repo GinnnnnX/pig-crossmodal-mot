@@ -1,0 +1,12 @@
+# Copy this file outside the repository or keep only non-sensitive paths.
+dataset_name: pig_crossmodal_example
+root: /home/pig/data/pig_mot
+split: test
+modalities:
+  - rgb_day
+  - nir_night
+  - transition
+mot_format:
+  image_dir: img1
+  ground_truth: gt/gt.txt
+  frame_index_starts_at: 1

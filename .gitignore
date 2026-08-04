@@ -1,0 +1,45 @@
+# Python and tooling
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.log
+.venv/
+venv/
+
+# IDE and operating system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Data, models, outputs, and experiment artifacts are never versioned.
+/data/*
+!/data/README.md
+/datasets/
+/weights/
+/outputs/
+/runs/
+/artifacts/
+/wandb/
+/mlruns/
+
+# The legacy source snapshot is retained, but its historical generated data is not.
+/legacy/**/data/
+/legacy/**/runs/
+/legacy/**/weights/
+/legacy/**/external/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.engine
+*.pb
+
+# Local machine settings and transfer artifacts
+.env
+*.bundle
