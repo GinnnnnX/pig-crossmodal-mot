@@ -114,7 +114,10 @@ class BoxMotTracker(Tracker):
             "match_thresh": 0.8,
         }
         if name in _REID_TRACKERS:
-            reid_path = reid_weights or Path("osnet_x0_25_msmt17.pt")
+            local_default = Path("weights/reid/lmbn_n_duke.pt")
+            reid_path = reid_weights or (
+                local_default if local_default.is_file() else Path("osnet_x0_25_msmt17.pt")
+            )
             constructor_parameters = inspect.signature(cls).parameters
             if "reid_model" in constructor_parameters:
                 try:

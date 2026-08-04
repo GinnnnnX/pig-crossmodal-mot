@@ -134,7 +134,13 @@ def _command_smoke_test(args: argparse.Namespace) -> int:
     detections = detector.predict(frame)
     print(f"Detector smoke test completed: {len(detections.boxes_xyxy)} detections on a synthetic frame.")
     for name in BASELINES:
-        tracker = create_tracker(name, args.device, args.half, confidence=0.25)
+        tracker = create_tracker(
+            name,
+            args.device,
+            args.half,
+            confidence=0.25,
+            reid_weights=args.reid_weights,
+        )
         records = tracker.update(detections, frame)
         print(f"OK      {name:<12} initialized; synthetic update produced {len(records)} records")
     return 0
@@ -169,6 +175,7 @@ def build_parser() -> argparse.ArgumentParser:
     smoke = subparsers.add_parser("smoke-test", help="Download public test weights and initialize every baseline.")
     smoke.add_argument("--weights", default="yolo11n.pt")
     smoke.add_argument("--device", default="0")
+    smoke.add_argument("--reid-weights", type=Path, default=None)
     smoke.add_argument("--half", action="store_true")
     smoke.set_defaults(handler=_command_smoke_test)
     return parser

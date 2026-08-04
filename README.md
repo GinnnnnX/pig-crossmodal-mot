@@ -102,7 +102,7 @@ single-class pig detector, use its own class index, commonly `--classes 0`.
 ```bash
 pigmot track --source /path/to/test --tracker deepsort --weights pig_detector.pt --classes 0
 pigmot track --source /path/to/test --tracker ocsort --weights pig_detector.pt --classes 0
-pigmot track --source /path/to/test --tracker strongsort --weights pig_detector.pt --classes 0
+pigmot track --source /path/to/test --tracker strongsort --weights pig_detector.pt --classes 0 --reid-weights weights/reid/lmbn_n_duke.pt
 ```
 
 ## Evaluate
