@@ -74,13 +74,14 @@ The server checkout is `/home/pig/projects/pig-crossmodal-mot`.
 ```powershell
 cd G:\PyProject_Pig\pig-crossmodal-mot
 .\scripts\sync_to_server.ps1
-ssh pig-gpu "source /home/pig/miniconda3/etc/profile.d/conda.sh; conda activate pig; cd /home/pig/projects/pig-crossmodal-mot; bash scripts/setup_server.sh"
+ssh pig-gpu "source /home/pig/miniconda3/etc/profile.d/conda.sh; cd /home/pig/projects/pig-crossmodal-mot; bash scripts/bootstrap_server_env.sh"
 ```
 
-The setup uses the existing isolated `pig` Conda environment, verifies CUDA
-PyTorch, installs tracker and evaluation dependencies, and downloads no
-dataset. Public detector/ReID weights are downloaded only on first use or by
-the optional smoke test.
+The bootstrap creates a dedicated `pigmot` Conda environment by cloning the
+existing GPU-ready `pig` environment once. It then verifies CUDA PyTorch and
+installs tracker and evaluation dependencies without changing the shared
+environment or downloading a dataset. Public detector/ReID weights are
+downloaded only on first use or by the optional smoke test.
 
 ## Run a baseline
 
