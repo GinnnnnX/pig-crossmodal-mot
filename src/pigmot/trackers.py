@@ -124,7 +124,7 @@ class BoxMotTracker(Tracker):
                     from boxmot.reid.core.reid import ReID
                 except ImportError as exc:
                     raise RuntimeError("Installed BoxMOT does not provide its ReID runtime.") from exc
-                values["reid_model"] = ReID(path=reid_path, device=device, half=half)
+                values["reid_model"] = ReID(path=reid_path, device=device, half=half).model
             else:
                 values["reid_weights"] = str(reid_path)
         self.tracker = cls(**_filtered_constructor_arguments(cls, values))
