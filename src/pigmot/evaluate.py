@@ -90,7 +90,9 @@ def _prepare_layout(request: EvaluationRequest) -> tuple[Path, Path, Path, list[
     return gt_root, trackers_root, seqmap, sequences
 
 
-def _write_compact_summary(output_root: Path, benchmark: str, split: str, trackers: list[str]) -> Path | None:
+def _write_compact_summary(
+    output_root: Path, benchmark: str, split: str, trackers: list[str]
+) -> Path | None:
     rows: list[dict[str, str]] = []
     benchmark_split = f"{benchmark}-{split}"
     for tracker in trackers:
@@ -101,7 +103,9 @@ def _write_compact_summary(output_root: Path, benchmark: str, split: str, tracke
         summary = next((path for path in candidates if path.is_file()), None)
         if summary is None:
             continue
-        contents = [line.split() for line in summary.read_text(encoding="utf-8").splitlines() if line]
+        contents = [
+            line.split() for line in summary.read_text(encoding="utf-8").splitlines() if line
+        ]
         if len(contents) < 2:
             continue
         row = {"tracker": tracker, **dict(zip(contents[0], contents[1]))}
@@ -171,4 +175,6 @@ def evaluate(request: EvaluationRequest) -> Path | None:
     trackeval.Evaluator(evaluator_config).evaluate(
         [trackeval.datasets.MotChallenge2DBox(dataset_config)], metrics
     )
-    return _write_compact_summary(request.output_root, request.benchmark, request.split, request.trackers)
+    return _write_compact_summary(
+        request.output_root, request.benchmark, request.split, request.trackers
+    )

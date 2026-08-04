@@ -11,7 +11,6 @@ import numpy as np
 
 from pigmot.detector import Detections
 
-
 BASELINES = {
     "bytetrack": "ByteTrack via BoxMOT",
     "botsort": "BoT-SORT via BoxMOT",
@@ -73,7 +72,9 @@ class BoxMotTracker(Tracker):
         try:
             import boxmot
         except ImportError as exc:
-            raise RuntimeError("Install the 'trackers' dependency group for BoxMOT baselines.") from exc
+            raise RuntimeError(
+                "Install the 'trackers' dependency group for BoxMOT baselines."
+            ) from exc
 
         cls = None
         for candidate in _BOXMOT_CLASSES[name]:
@@ -123,7 +124,9 @@ class BoxMotTracker(Tracker):
                 try:
                     from boxmot.reid.core.reid import ReID
                 except ImportError as exc:
-                    raise RuntimeError("Installed BoxMOT does not provide its ReID runtime.") from exc
+                    raise RuntimeError(
+                        "Installed BoxMOT does not provide its ReID runtime."
+                    ) from exc
                 values["reid_model"] = ReID(path=reid_path, device=device, half=half).model
             else:
                 values["reid_weights"] = str(reid_path)
@@ -148,9 +151,7 @@ class BoxMotTracker(Tracker):
             if x2 <= x1 or y2 <= y1 or track_id < 1:
                 continue
             score = float(row[5]) if len(row) > 5 else 1.0
-            tracked.append(
-                TrackedDetection(int(track_id), np.asarray([x1, y1, x2, y2]), score)
-            )
+            tracked.append(TrackedDetection(int(track_id), np.asarray([x1, y1, x2, y2]), score))
         return tracked
 
 
@@ -191,7 +192,9 @@ class DeepSortTracker(Tracker):
                 continue
             confidence = track.get_det_conf() or 1.0
             tracked.append(
-                TrackedDetection(int(track.track_id), np.asarray([x1, y1, x2, y2]), float(confidence))
+                TrackedDetection(
+                    int(track.track_id), np.asarray([x1, y1, x2, y2]), float(confidence)
+                )
             )
         return tracked
 

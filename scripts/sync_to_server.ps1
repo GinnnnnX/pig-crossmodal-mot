@@ -30,13 +30,13 @@ BRANCH='__BRANCH__'
 if [ ! -d "$REMOTE_ROOT/.git" ]; then
   mkdir -p "$(dirname "$REMOTE_ROOT")"
   git clone --branch "$BRANCH" /tmp/pig-crossmodal-mot.bundle "$REMOTE_ROOT"
-  git -C "$REMOTE_ROOT" remote remove origin
 else
   cd "$REMOTE_ROOT"
   test -z "$(git status --porcelain)" || { echo 'Remote worktree is dirty; refusing to overwrite it.' >&2; exit 2; }
   git fetch /tmp/pig-crossmodal-mot.bundle "$BRANCH"
   git checkout -B "$BRANCH" FETCH_HEAD
 fi
+git -C "$REMOTE_ROOT" remote remove origin 2>/dev/null || true
 rm -f /tmp/pig-crossmodal-mot.bundle
 '@
     $remoteCommand = $remoteTemplate.Replace('__REMOTE_ROOT__', $RemoteRoot).Replace('__BRANCH__', $Branch)

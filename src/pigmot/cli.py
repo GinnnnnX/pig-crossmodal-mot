@@ -14,12 +14,20 @@ from pigmot.trackers import BASELINES, create_tracker
 
 
 def _add_track_arguments(parser: argparse.ArgumentParser) -> None:
-    parser.add_argument("--source", type=Path, required=True, help="Video, image directory, MOT sequence, or root.")
+    parser.add_argument(
+        "--source", type=Path, required=True, help="Video, image directory, MOT sequence, or root."
+    )
     parser.add_argument("--tracker", choices=sorted(BASELINES), required=True)
-    parser.add_argument("--weights", default="yolo11n.pt", help="YOLO or trained pig-detector weights.")
+    parser.add_argument(
+        "--weights", default="yolo11n.pt", help="YOLO or trained pig-detector weights."
+    )
     parser.add_argument("--output", type=Path, default=Path("outputs/tracks"))
-    parser.add_argument("--run-name", default=None, help="Output subdirectory; defaults to tracker name.")
-    parser.add_argument("--device", default="0", help="Ultralytics/BoxMOT device, e.g. 0, 1, or cpu.")
+    parser.add_argument(
+        "--run-name", default=None, help="Output subdirectory; defaults to tracker name."
+    )
+    parser.add_argument(
+        "--device", default="0", help="Ultralytics/BoxMOT device, e.g. 0, 1, or cpu."
+    )
     parser.add_argument("--confidence", type=float, default=0.25)
     parser.add_argument("--iou", type=float, default=0.7)
     parser.add_argument("--image-size", type=int, default=960)
@@ -98,7 +106,12 @@ def _command_list_baselines(_: argparse.Namespace) -> int:
 
 
 def _command_doctor(_: argparse.Namespace) -> int:
-    packages = {"ultralytics": "base", "boxmot": "trackers", "deep_sort_realtime": "trackers", "trackeval": "evaluation"}
+    packages = {
+        "ultralytics": "base",
+        "boxmot": "trackers",
+        "deep_sort_realtime": "trackers",
+        "trackeval": "evaluation",
+    }
     missing = []
     for package, group in packages.items():
         try:
@@ -111,7 +124,8 @@ def _command_doctor(_: argparse.Namespace) -> int:
     try:
         import torch
 
-        print(f"torch={torch.__version__} cuda={torch.version.cuda} available={torch.cuda.is_available()}")
+        cuda_state = f"cuda={torch.version.cuda} available={torch.cuda.is_available()}"
+        print(f"torch={torch.__version__} {cuda_state}")
     except ImportError:
         print("MISSING torch                install a PyTorch build for your platform")
         missing.append("torch")
@@ -132,7 +146,8 @@ def _command_smoke_test(args: argparse.Namespace) -> int:
     )
     frame = np.zeros((640, 640, 3), dtype=np.uint8)
     detections = detector.predict(frame)
-    print(f"Detector smoke test completed: {len(detections.boxes_xyxy)} detections on a synthetic frame.")
+    detector_message = "Detector smoke test completed"
+    print(f"{detector_message}: {len(detections.boxes_xyxy)} detections on a synthetic frame.")
     for name in BASELINES:
         tracker = create_tracker(
             name,
@@ -147,14 +162,18 @@ def _command_smoke_test(args: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="pigmot", description="Cross-modal pig MOT baseline runner.")
+    parser = argparse.ArgumentParser(
+        prog="pigmot", description="Cross-modal pig MOT baseline runner."
+    )
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     track = subparsers.add_parser("track", help="Run one detector-tracker baseline.")
     _add_track_arguments(track)
     track.set_defaults(handler=_command_track)
 
-    evaluate_parser = subparsers.add_parser("evaluate", help="Evaluate MOTChallenge predictions with TrackEval.")
+    evaluate_parser = subparsers.add_parser(
+        "evaluate", help="Evaluate MOTChallenge predictions with TrackEval."
+    )
     evaluate_parser.add_argument("--dataset-root", type=Path, required=True)
     evaluate_parser.add_argument("--prediction-root", type=Path, default=Path("outputs/tracks"))
     evaluate_parser.add_argument("--output", type=Path, default=Path("outputs/evaluations"))
@@ -172,7 +191,9 @@ def build_parser() -> argparse.ArgumentParser:
     doctor = subparsers.add_parser("doctor", help="Check runtime dependencies and CUDA visibility.")
     doctor.set_defaults(handler=_command_doctor)
 
-    smoke = subparsers.add_parser("smoke-test", help="Download public test weights and initialize every baseline.")
+    smoke = subparsers.add_parser(
+        "smoke-test", help="Download public test weights and initialize every baseline."
+    )
     smoke.add_argument("--weights", default="yolo11n.pt")
     smoke.add_argument("--device", default="0")
     smoke.add_argument("--reid-weights", type=Path, default=None)

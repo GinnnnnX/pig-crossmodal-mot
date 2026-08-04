@@ -2,10 +2,9 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterator
-
 
 IMAGE_SUFFIXES = {".bmp", ".jpeg", ".jpg", ".png", ".tif", ".tiff", ".webp"}
 VIDEO_SUFFIXES = {".avi", ".m4v", ".mkv", ".mov", ".mp4", ".mpeg", ".mpg", ".wmv"}
@@ -38,7 +37,9 @@ class SequenceSource:
             return
 
         image_root = self.source_path / "img1" if self.kind == "mot" else self.source_path
-        images = sorted(path for path in image_root.iterdir() if path.suffix.lower() in IMAGE_SUFFIXES)
+        images = sorted(
+            path for path in image_root.iterdir() if path.suffix.lower() in IMAGE_SUFFIXES
+        )
         if not images:
             raise FileNotFoundError(f"No images found in {image_root}")
         for position, path in enumerate(images, start=1):

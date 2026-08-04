@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Sequence
 
 import numpy as np
 
@@ -16,7 +16,7 @@ class Detections:
     class_ids: np.ndarray
 
     @classmethod
-    def empty(cls) -> "Detections":
+    def empty(cls) -> Detections:
         return cls(
             boxes_xyxy=np.empty((0, 4), dtype=np.float32),
             confidences=np.empty((0,), dtype=np.float32),
@@ -38,7 +38,9 @@ class YoloDetector:
         try:
             from ultralytics import YOLO
         except ImportError as exc:
-            raise RuntimeError("Install the base project dependencies before running detection.") from exc
+            raise RuntimeError(
+                "Install the base project dependencies before running detection."
+            ) from exc
         self.model = YOLO(str(weights))
         self.confidence = confidence
         self.iou = iou

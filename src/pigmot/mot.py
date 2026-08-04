@@ -34,7 +34,7 @@ class MotWriter:
         self._temporary_path = output_path.with_suffix(output_path.suffix + ".tmp")
         self._handle: TextIO | None = None
 
-    def __enter__(self) -> "MotWriter":
+    def __enter__(self) -> MotWriter:
         if self.output_path.exists() and not self.overwrite:
             raise FileExistsError(
                 f"Prediction already exists: {self.output_path}. Pass --overwrite to replace it."
