@@ -24,7 +24,7 @@ trackers = [
   "deep-sort-realtime>=1.3.2",
 ]
 evaluation = [
-  "trackeval @ git+https://github.com/JonathonLuiten/TrackEval.git",
+  "trackeval>=1.3,<2",
 ]
 dev = [
   "pytest>=7.4",
