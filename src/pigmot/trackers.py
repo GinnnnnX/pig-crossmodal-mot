@@ -114,7 +114,16 @@ class BoxMotTracker(Tracker):
             "match_thresh": 0.8,
         }
         if name in _REID_TRACKERS:
-            values["reid_weights"] = str(reid_weights or Path("osnet_x0_25_msmt17.pt"))
+            reid_path = reid_weights or Path("osnet_x0_25_msmt17.pt")
+            constructor_parameters = inspect.signature(cls).parameters
+            if "reid_model" in constructor_parameters:
+                try:
+                    from boxmot.reid.core.reid import ReID
+                except ImportError as exc:
+                    raise RuntimeError("Installed BoxMOT does not provide its ReID runtime.") from exc
+                values["reid_model"] = ReID(path=reid_path, device=device, half=half)
+            else:
+                values["reid_weights"] = str(reid_path)
         self.tracker = cls(**_filtered_constructor_arguments(cls, values))
 
     def update(self, detections: Detections, frame: object) -> list[TrackedDetection]:
