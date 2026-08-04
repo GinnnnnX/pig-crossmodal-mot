@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib
 import inspect
 from dataclasses import dataclass
 from pathlib import Path
@@ -26,6 +27,13 @@ _BOXMOT_CLASSES = {
     "ocsort": ("OcSort", "OCSort"),
     "strongsort": ("StrongSort",),
     "deepocsort": ("DeepOcSort", "DeepOCSORT"),
+}
+_BOXMOT_MODULES = {
+    "bytetrack": "bytetrack",
+    "botsort": "botsort",
+    "ocsort": "ocsort",
+    "strongsort": "strongsort",
+    "deepocsort": "deepocsort",
 }
 _REID_TRACKERS = {"botsort", "strongsort", "deepocsort"}
 
@@ -72,6 +80,23 @@ class BoxMotTracker(Tracker):
             cls = getattr(boxmot, candidate, None)
             if cls is not None:
                 break
+        if cls is None:
+            module_name = _BOXMOT_MODULES[name]
+            module_candidates = [
+                f"boxmot.trackers.{module_name}.{module_name}",
+                f"boxmot.trackers.bbox.{module_name}",
+            ]
+            for module_path in module_candidates:
+                try:
+                    module = importlib.import_module(module_path)
+                except ImportError:
+                    continue
+                for candidate in _BOXMOT_CLASSES[name]:
+                    cls = getattr(module, candidate, None)
+                    if cls is not None:
+                        break
+                if cls is not None:
+                    break
         if cls is None:
             candidates = ", ".join(_BOXMOT_CLASSES[name])
             raise RuntimeError(f"Installed BoxMOT does not expose {candidates}.")

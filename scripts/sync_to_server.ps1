@@ -30,6 +30,7 @@ BRANCH='__BRANCH__'
 if [ ! -d "$REMOTE_ROOT/.git" ]; then
   mkdir -p "$(dirname "$REMOTE_ROOT")"
   git clone --branch "$BRANCH" /tmp/pig-crossmodal-mot.bundle "$REMOTE_ROOT"
+  git -C "$REMOTE_ROOT" remote remove origin
 else
   cd "$REMOTE_ROOT"
   test -z "$(git status --porcelain)" || { echo 'Remote worktree is dirty; refusing to overwrite it.' >&2; exit 2; }
